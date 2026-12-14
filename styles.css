@@ -11,7 +11,7 @@
   --left: max(var(--edge), env(safe-area-inset-left));
   --right: max(var(--edge), env(safe-area-inset-right));
   --cut: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  font-family: "Arial", "Helvetica Neue", sans-serif;
+  font-family: "Noto Sans KR", "Arial", "Helvetica Neue", sans-serif;
   background: #010418;
   color: white;
   -webkit-tap-highlight-color: transparent;

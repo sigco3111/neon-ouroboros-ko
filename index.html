@@ -1,16 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#020717">
-  <title>NEON OUROBOROS</title>
+  <title>NEON OUROBOROS — 네온 우로보로스</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2300edff' d='M20 0 40 20 20 40 0 20Zm0 10L10 20l10 10 10-10Z' fill-rule='evenodd'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main id="cabinet" data-mode="attract">
-  <canvas id="arena" aria-label="Neon Ouroboros arcade arena"></canvas>
+  <canvas id="arena" aria-label="네온 우로보로스 아케이드 아레나"></canvas>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <symbol id="shield" viewBox="0 0 24 24">
@@ -44,52 +47,52 @@
       <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 2h12v2h4v3q0 6-6 6l-3 3v3h5v3H6v-3h5v-3l-3-3Q2 13 2 7V4h4zm0 4H4q0 4 3 5zm12 0-1 5q3-1 3-5z" fill="currentColor"/></symbol>
     </defs>
   </svg>
-  <section id="hud" hidden aria-label="Game status">
+  <section id="hud" hidden aria-label="게임 상태">
     <div class="score banner">
-      <div class="cap">Score</div>
+      <div class="cap">점수</div>
       <strong class="digits"><span id="score">000,000</span></strong>
       <div class="combo">
         <b class="digits"><span id="combo">×1</span></b>
-        <div class="meter"><i id="decay"></i></div><em>Fever</em>
+        <div class="meter"><i id="decay"></i></div><em>피버</em>
       </div>
     </div>
     <div class="wave">
-      <div class="cap">Wave <b class="digits"><span id="wave">01</span></b></div>
+      <div class="cap">웨이브 <b class="digits"><span id="wave">01</span></b></div>
       <div class="meter"><i id="phase"></i></div>
     </div>
     <div class="record banner">
-      <div class="cap"><svg><use href="#trophy"/></svg> High score</div>
+      <div class="cap"><svg><use href="#trophy"/></svg> 최고 점수</div>
       <strong class="digits"><span id="record">000,000</span></strong>
     </div>
     <div class="systems banner">
-      <div class="charges"><div id="shields"></div>Shields</div>
+      <div class="charges"><div id="shields"></div>실드</div>
       <div class="power">
-        <span><svg><use href="#bolt"/></svg>Boost</span>
+        <span><svg><use href="#bolt"/></svg>부스트</span>
         <div class="cells"><i id="boost"></i></div>
       </div>
     </div>
     <div class="weapons banner">
-      <div class="charges">Nova<div id="novas"></div></div>
+      <div class="charges">노바<div id="novas"></div></div>
       <div class="power">
         <div class="cells"><i id="drive"></i></div>
-        <span>Overdrive<svg><use href="#halo"/></svg></span>
+        <span>오버드라이브<svg><use href="#halo"/></svg></span>
       </div>
     </div>
     <div id="performance" hidden></div>
     <div id="wave-call" role="status" hidden></div>
   </section>
-  <nav aria-label="Game controls">
-    <button type="button" id="sound" title="Toggle audio (M)" aria-label="Mute audio">
+  <nav aria-label="게임 컨트롤">
+    <button type="button" id="sound" title="소리 켜기/끄기 (M)" aria-label="소리 끄기">
       <svg viewBox="0 0 24 24" fill="currentColor">
         <path d="M1 10 3 8h3l6-5v18l-6-5H1z"/>
         <path class="audible" d="m14 9 1.6-1.6 3 4.6-3 4.6L14 15l2-3zm3-4 1.7-1.5L24 12l-5.3 8.5L17 19l4.2-7z"/>
         <path class="silent" d="m14 9 1.8-1.8 3 3 3-3L23.6 9l-3 3 3 3-1.8 1.8-3-3-3 3L14 15l3-3z"/>
       </svg>
     </button>
-    <button type="button" id="pause" title="Pause (Esc)" aria-label="Pause" hidden>
+    <button type="button" id="pause" title="일시정지 (Esc)" aria-label="일시정지" hidden>
       <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 6 7 3h3v18H4zm10-3h6v15l-3 3h-3z"/></svg>
     </button>
-    <button type="button" id="fullscreen" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+    <button type="button" id="fullscreen" title="전체 화면 (F)" aria-label="전체 화면 전환">
       <svg viewBox="0 0 24 24" fill="currentColor">
         <path class="expand" d="M2 10V5l3-3h5v3H5v5zm12-8h8v8h-3V5h-5zm8 12v5l-3 3h-5v-3h5v-5zM10 22H2v-8h3v5h5z"/>
         <path class="contract" d="M2 10V7h5V2h3v8zm12-8h3v5h5v3h-8zm8 12v3h-5v5h-3v-8zm-12 8H7v-5H2v-3h8z"/>
@@ -97,9 +100,9 @@
     </button>
   </nav>
 
-  <section id="menu" aria-label="Start menu">
-    <button id="best-run" aria-expanded="true" title="Show or hide best run" hidden>
-      <svg><use href="#trophy"/></svg><span>Best run <b id="best"></b></span>
+  <section id="menu" aria-label="시작 메뉴">
+    <button id="best-run" aria-expanded="true" title="최고 기록 보기/숨기기" hidden>
+      <svg><use href="#trophy"/></svg><span>최고 기록 <b id="best"></b></span>
     </button>
     <div class="lockup">
       <h1 aria-label="Neon Ouroboros">
@@ -147,47 +150,47 @@
           </g>
         </svg>
       </h1>
-      <p class="hint">Loop your tail around enemies to <b>detonate</b> them.</p>
-      <button id="start-btn" class="action"><svg><use href="#forward"/></svg>Start game</button>
+      <p class="hint">꼬리로 적을 감싸 <b>폭파</b>시키세요.</p>
+      <button id="start-btn" class="action"><svg><use href="#forward"/></svg>게임 시작</button>
     </div>
     <div class="instructions">
-      <span><kbd>WASD</kbd> / <svg class="mouse" viewBox="0 0 16 22"><rect x="1" y="1" width="14" height="20" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4v5" stroke="currentColor" stroke-width="2"/></svg> Steer</span>
-      <span><kbd>Shift</kbd> Boost</span>
-      <span><kbd>Space</kbd> EMP Nova</span>
-      <span><kbd>Esc</kbd> Pause</span>
+      <span><kbd>WASD</kbd> / <svg class="mouse" viewBox="0 0 16 22"><rect x="1" y="1" width="14" height="20" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4v5" stroke="currentColor" stroke-width="2"/></svg> 조종</span>
+      <span><kbd>Shift</kbd> 부스트</span>
+      <span><kbd>Space</kbd> EMP 노바</span>
+      <span><kbd>Esc</kbd> 일시정지</span>
     </div>
-    <div class="touch-instructions">Drag to steer <svg><use href="#bolt"/></svg> Boost <svg><use href="#star"/></svg> Nova</div>
+    <div class="touch-instructions">드래그해서 조종 <svg><use href="#bolt"/></svg> 부스트 <svg><use href="#star"/></svg> 노바</div>
   </section>
 
   <section id="results" aria-labelledby="result-heading" hidden>
     <div class="panel">
       <div class="cap" id="summary-wave"></div>
-      <h2 id="result-heading">Game over</h2>
+      <h2 id="result-heading">게임 오버</h2>
       <div class="telemetry">
         <div id="stats">
-          <div class="cap"><span id="summary-caption">Final score</span><em id="new-record" hidden>New high score</em></div>
+          <div class="cap"><span id="summary-caption">최종 점수</span><em id="new-record" hidden>신기록</em></div>
           <strong class="digits final-score"><span id="total"></span></strong>
           <dl>
-            <div><dt>Peak multiplier</dt><dd id="peak"></dd></div>
-            <div><dt>Enclosures</dt><dd id="loops"></dd></div>
-            <div><dt>Grazes</dt><dd id="grazes"></dd></div>
-            <div><dt>Kills</dt><dd id="kills"></dd></div>
+            <div><dt>최고 배율</dt><dd id="peak"></dd></div>
+            <div><dt>포위 폭파</dt><dd id="loops"></dd></div>
+            <div><dt>스치기</dt><dd id="grazes"></dd></div>
+            <div><dt>처치</dt><dd id="kills"></dd></div>
           </dl>
         </div>
         <table>
-          <caption><svg><use href="#trophy"/></svg> Local high scores</caption>
-          <thead><tr><th>Rank</th><th>Wave</th><th>Score</th></tr></thead>
+          <caption><svg><use href="#trophy"/></svg> 로컬 최고 점수</caption>
+          <thead><tr><th>순위</th><th>웨이브</th><th>점수</th></tr></thead>
           <tbody id="ranks"></tbody>
         </table>
       </div>
-      <button id="again" class="action"><svg><use href="#forward"/></svg><span id="again-text">Play again</span></button>
-      <button id="home">Title screen</button>
+      <button id="again" class="action"><svg><use href="#forward"/></svg><span id="again-text">다시 플레이</span></button>
+      <button id="home">타이틀 화면</button>
     </div>
   </section>
-  <section id="touch" hidden aria-label="Touch controls">
+  <section id="touch" hidden aria-label="터치 컨트롤">
     <div id="stick" aria-hidden="true"><i></i></div>
-    <button id="touch-nova" aria-label="EMP Nova"><svg><use href="#star"/></svg><span>Nova</span></button>
-    <button id="touch-boost" aria-label="Phase dash"><svg><use href="#bolt"/></svg><span>Boost</span></button>
+    <button id="touch-nova" aria-label="EMP 노바"><svg><use href="#star"/></svg><span>노바</span></button>
+    <button id="touch-boost" aria-label="페이즈 대시"><svg><use href="#bolt"/></svg><span>부스트</span></button>
   </section>
 </main>
 <script type="module" src="./src/main.js"></script>

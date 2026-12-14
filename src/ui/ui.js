@@ -1,7 +1,7 @@
 import { CHARGE_MAX, COMBO_TIME, DASH_COST, MAX_NOVAS, SHIELDS, WAVE_DURATION } from '../game/config.js';
 
 const $ = id => document.getElementById(id);
-const scoreFormat = new Intl.NumberFormat('en-US', { minimumIntegerDigits: 6 });
+const scoreFormat = new Intl.NumberFormat('ko-KR', { minimumIntegerDigits: 6 });
 const format = n => scoreFormat.format(n);
 const two = n => String(n).padStart(2, '0');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -55,7 +55,7 @@ function charges(container, count) {
   const row = $(container);
   if (row.dataset.count === String(count)) return;
   row.dataset.count = count;
-  row.setAttribute('aria-label', count + ' of ' + row.childElementCount);
+  row.setAttribute('aria-label', count + ' / ' + row.childElementCount);
   for (let i = 0; i < row.childElementCount; i++) row.children[i].classList.toggle('spent', i >= count);
 }
 function load(key) {
@@ -107,13 +107,13 @@ export class UI {
   bestBadge() {
     $('best-run').hidden = !this.best;
     set('best', format(this.best));
-    $('best-run').setAttribute('aria-label', 'Best run ' + format(this.best));
+    $('best-run').setAttribute('aria-label', '최고 기록 ' + format(this.best));
   }
 
   audio() {
     this.actions.mute(this.muted);
     $('sound').classList.toggle('muted', this.muted);
-    $('sound').setAttribute('aria-label', this.muted ? 'Enable audio' : 'Mute audio');
+    $('sound').setAttribute('aria-label', this.muted ? '소리 켜기' : '소리 끄기');
     save('mute', this.muted);
   }
 
@@ -152,7 +152,7 @@ export class UI {
     $('fullscreen').onclick = full;
     $('fullscreen').hidden = !document.fullscreenEnabled;
     document.addEventListener('fullscreenchange', () => {
-      $('fullscreen').setAttribute('aria-label', document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen');
+      $('fullscreen').setAttribute('aria-label', document.fullscreenElement ? '전체 화면 종료' : '전체 화면');
     });
     $('wave-call').onanimationend = () => { $('wave-call').hidden = true; };
     $('touch-boost').onpointerdown = () => { this.input.dash = true; };
@@ -254,10 +254,10 @@ export class UI {
       this.runs.length = Math.min(5, this.runs.length);
       save('runs', JSON.stringify(this.runs));
     }
-    set('result-heading', over ? 'Game over' : 'Paused');
-    set('again-text', over ? 'Play again' : 'Resume');
-    set('summary-wave', 'Wave ' + two(g.wave));
-    set('summary-caption', over ? 'Final score' : 'Score');
+    set('result-heading', over ? '게임 오버' : '일시정지');
+    set('again-text', over ? '다시 플레이' : '계속하기');
+    set('summary-wave', '웨이브 ' + two(g.wave));
+    set('summary-caption', over ? '최종 점수' : '점수');
     $('new-record').hidden = g.score <= this.priorBest;
     digits('total', format(g.score));
     set('peak', '×' + g.stats.peak);
@@ -338,14 +338,14 @@ export class UI {
         { transform: 'scale(1)' },
       ], { duration: 230, easing: 'ease-out' });
     }
-    if (g.multiplier >= FEVER && this.lastCombo < FEVER) this.callout('fever', '×' + g.multiplier + ' Fever');
+    if (g.multiplier >= FEVER && this.lastCombo < FEVER) this.callout('fever', '×' + g.multiplier + ' 피버');
     this.lastCombo = g.multiplier;
     for (const event of g.events) {
       if (event.type === 'wave_start') {
-        if (event.boss) this.callout('boss', 'Boss · Sovereign');
-        else this.callout('wave', 'Wave ' + two(g.wave));
+        if (event.boss) this.callout('boss', '보스 · 소버린');
+        else this.callout('wave', '웨이브 ' + two(g.wave));
       } else if (event.type === 'enclosure_detonate' && event.count >= 3) {
-        this.callout('chain', 'Ouroboros · ' + event.count + ' caught');
+        this.callout('chain', '우로보로스 · ' + event.count + '마리 포획');
       }
     }
   }
