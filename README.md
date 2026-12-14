@@ -1,13 +1,79 @@
-# NEON OUROBOROS
+# 네온 우로보로스 | NEON OUROBOROS 한국어판
 
-A 2D AAA Neon Arcade Action Game — fusing *Geometry Wars 3: Dimensions*, *Pac-Man Championship Edition DX+*, *Rez Infinite*, and hyper-modern arcade Snake — forged via an autonomous **Codex (`gpt-6.3-astra`, persistent) Gauntlet Loop** with live gameplay capture and blind A/B visual judgment against commercial AAA references.
+꼬리로 적을 둘러싸고 한꺼번에 폭파하는 2D 네온 아케이드 액션 게임입니다. 탄막 사이를 빠져나가면서 배율을 유지하고, 위험할 때는 부스트나 EMP 노바로 돌파하세요.
 
-## Play Live
-- **GitHub Pages**: https://benavt.github.io/neon-ouroboros/
+**[한국어판 플레이](https://sigco3111.github.io/neon-ouroboros-ko/)** · [원작 플레이](https://benavt.github.io/neon-ouroboros/) · [영문 README](README.en.md)
 
-## Controls
-- **Steer**: Mouse cursor, Arrow keys / WASD, or Touch drag
-- **Boost / Phase-Dash**: `Shift` / `Left Click` / Boost button
-- **EMP Nova**: `Space` / `E` / `Right Click`
-- **Pause**: `P` / `Esc`
-- **Mute Audio**: `M`
+## 실제 플레이 화면
+
+![EMP를 발동한 직후의 전투 화면과 한국어 점수 및 웨이브 표시](docs/screenshots/game-desktop.png)
+
+<details>
+<summary>모바일과 일시정지 화면</summary>
+
+<img src="docs/screenshots/game-mobile.png" width="300" alt="세로 모바일 전투 화면의 조이스틱, 노바, 부스트 버튼">
+
+![일시정지 화면과 기록표](docs/screenshots/pause-desktop.png)
+
+</details>
+
+## 조작법
+
+| 동작 | 키보드 / 마우스 | 터치 |
+| --- | --- | --- |
+| 조종 | `WASD`, 방향키 또는 마우스 커서 | 아레나에서 드래그 |
+| 부스트 | `Shift` 또는 마우스 왼쪽 클릭 | **부스트** 버튼 |
+| EMP 노바 | `Space`, `E` 또는 마우스 오른쪽 클릭 | **노바** 버튼 |
+| 일시정지 | `Esc`, `P` 또는 일시정지 버튼 | 상단 일시정지 버튼 |
+| 소리 켜기/끄기 | `M` 또는 스피커 버튼 | 상단 스피커 버튼 |
+| 전체 화면 | `F` 또는 전체 화면 버튼 | 상단 버튼 (브라우저에서 지원하는 경우) |
+
+## 구현된 시스템 상세
+
+- **포위 폭파:** 적이 안쪽에 들어오도록 꼬리를 감으세요. 포위 폭파로 처치하면 적 기본 점수의 4배가 배율 계산의 기준이 됩니다.
+- **콤보와 피버:** 처치 등으로 배율이 올라가며, 콤보 유지 시간은 4초입니다. 최고 배율 `×32`에 도달하면 피버가 발동하고 오버드라이브도 켜집니다.
+- **부스트와 오버드라이브:** 부스트 게이지는 최대 90이고 한 번에 30을 사용합니다. 오버드라이브 게이지를 100까지 채우면 5초간 오버드라이브가 발동합니다.
+- **EMP 노바:** 한 발을 소비해 주변에 충격파를 내보냅니다. 충전 상태는 HUD의 별 아이콘으로 확인합니다. 적의 보호막이나 체력에 따라 한 발로 처치되지 않을 수 있습니다.
+- **실드와 점수:** 실드 3개로 시작하고 일정 점수에 도달하면 조건에 따라 실드가 회복됩니다. 첫 기준은 250,000점입니다.
+- **웨이브와 보스:** 웨이브는 게임 내 시간 17초마다 넘어갑니다. 추격 대열, 회전 진형, 양쪽에서 접근하는 적을 피하고 3웨이브마다 등장하는 소버린을 상대하세요.
+- **결과와 기록:** 결과 화면에 최종 점수, 최고 배율, 포위 폭파, 스치기, 처치가 집계됩니다. 상위 5개 기록은 브라우저의 저장 공간에 남으며 온라인 순위표는 없습니다.
+
+## 한국어판에서 바뀐 것
+
+- 시작 화면, 키보드·터치 조작 안내, HUD, 웨이브·보스·포위 알림, 결과·기록표를 한국어로 표시합니다.
+- 버튼의 접근성 문구와 툴팁을 번역하고 문서 언어를 `ko`로 설정했습니다.
+- Noto Sans KR을 사용하며, 웹 폰트를 불러올 수 없을 때는 브라우저의 대체 글꼴을 사용합니다.
+- 원작의 영문 SVG 로고와 게임 로직, 조작 방식, 저장 키는 유지했습니다.
+
+## 기술 상세
+
+| 경로 | 역할 |
+| --- | --- |
+| `index.html`, `styles.css` | 아케이드 화면 구조, SVG 로고와 숫자 글리프, 모바일 HUD 및 터치 조작 배치 |
+| `src/main.js` | 화면 크기·입력·오디오·렌더러를 연결하고, 게임 시뮬레이션을 1/60초 고정 시간 간격으로 갱신 |
+| `src/game/` | 이동, 충돌, 포위, 점수, 웨이브, 적 스폰과 보스 행동 |
+| `src/render/` | 캔버스에 그리드, 블룸, 파티클 등 표시. 지원하는 환경에서는 OffscreenCanvas와 모듈 Worker를 이용하고 그 외에는 메인 스레드에서 렌더링 |
+| `src/audio/` | Web Audio로 게임 이벤트의 효과음과 음악 처리 |
+| `src/ui/ui.js` | 키보드·마우스·터치 입력, 한국어 HUD와 알림, `localStorage` 기록 및 음소거 설정 |
+| `test/engine.test.js` | 게임 엔진 회귀 테스트 |
+
+별도의 프레임워크나 서버 없이 HTML, CSS, JavaScript ES 모듈로 실행됩니다. 브라우저가 모듈을 읽을 수 있도록 `file://` 대신 HTTP로 여세요.
+
+```bash
+git clone https://github.com/sigco3111/neon-ouroboros-ko.git
+cd neon-ouroboros-ko
+python3 -m http.server 8000
+```
+
+[http://localhost:8000](http://localhost:8000)에서 플레이합니다. 엔진 테스트는 Node.js에서 `node --test test/engine.test.js`로 실행할 수 있습니다.
+
+## 확인 범위
+
+- 엔진 회귀 테스트 7개 통과.
+- Chromium 데스크톱과 iPhone 13 크기 터치 에뮬레이션에서 시작, EMP, 일시정지·재개와 한국어 표시 확인. 실기기 Safari는 확인하지 않았습니다.
+
+## 원작 및 라이선스
+
+- 원작자: [benavt](https://github.com/benavt) · 원본 저장소: [benavt/neon-ouroboros](https://github.com/benavt/neon-ouroboros)
+- 원본 README는 [README.en.md](README.en.md)에 그대로 보존했습니다.
+- 확인한 원본 버전에는 명시된 라이선스가 없습니다. 이 포크는 원작의 코드나 자료에 새 사용 권한을 부여하지 않습니다.
